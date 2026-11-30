@@ -24,18 +24,23 @@ const OPEN_BY = 0.82; // fraction of the pinned scroll at which the gate has ful
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-type Size = { w: number; h: number; rtl: boolean; copyH: number };
+type Size = { w: number; h: number; rtl: boolean; copyH: number; wide: boolean };
 
-function restLayout({ w, h, rtl, copyH }: Size) {
-  const wide = w >= 900;
+/** Must match the hero-wide variant in globals.css, so gate and copy always agree. */
+const HERO_WIDE_QUERY = "(min-width: 1024px), (min-width: 768px) and (min-height: 600px) and (orientation: landscape)";
+
+function restLayout({ w, h, rtl, copyH, wide }: Size) {
   // On phones the copy owns the lower band; the gate gets whatever is left, so a
   // short viewport (browser chrome visible) can never push text onto the photo.
   const available = Math.max(160, h - copyH - 24);
   let gateH = wide ? h * 0.72 : available * 0.92;
-  gateH = Math.min(gateH, (w * (wide ? 0.42 : 0.78)) * (GATE_H / 144));
+  // Below 1280px the copy column is narrow, so the gate gives it more room.
+  const share = !wide ? 0.78 : w < 1280 ? 0.36 : 0.42;
+  gateH = Math.min(gateH, w * share * (GATE_H / 144));
   const s0 = gateH / GATE_H;
   // Copy sits on the reading-start side; the gate takes the other side.
-  const cx = wide ? w * (rtl ? 0.36 : 0.64) : w * 0.5;
+  const side = w < 1280 ? 0.33 : 0.36;
+  const cx = wide ? w * (rtl ? side : 1 - side) : w * 0.5;
   const baseY = wide ? h * 0.9 : available;
   const px = cx;
   const py = baseY - (BASE_Y - ORIGIN.y) * s0;
@@ -61,7 +66,7 @@ export function Hero({ dict, image, bookingHref }: { dict: Dictionary; image: st
   const maskGateRef = useRef<SVGGElement>(null);
   const lineGateRef = useRef<SVGGElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState<Size>({ w: 1440, h: 900, rtl: false, copyH: 320 });
+  const [size, setSize] = useState<Size>({ w: 1440, h: 900, rtl: false, copyH: 320, wide: true });
   const maskId = `seuil-${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
@@ -84,6 +89,7 @@ export function Hero({ dict, image, bookingHref }: { dict: Dictionary; image: st
         h: el.clientHeight,
         rtl: document.documentElement.dir === "rtl",
         copyH: copyRef.current?.offsetHeight ?? 0,
+        wide: window.matchMedia(HERO_WIDE_QUERY).matches,
       });
     measure();
     const ro = new ResizeObserver(measure);
@@ -98,7 +104,7 @@ export function Hero({ dict, image, bookingHref }: { dict: Dictionary; image: st
   // A portrait photo in a portrait viewport leaves nothing to pan, so on phones the
   // image starts zoomed from its bottom edge — that puts the terrace in the gate —
   // and unwinds to the full frame as the gate opens.
-  const narrow = size.w < 900;
+  const narrow = !size.wide;
   const imageScale = useTransform(scrollYProgress, (p) => {
     if (reduce) return 1;
     const from = narrow ? 1.35 : 1.18;
@@ -202,18 +208,18 @@ const HeroCopy = forwardRef<HTMLDivElement, {
       <motion.div
         ref={ref}
         style={{ opacity, y, pointerEvents: events }}
-        className="absolute inset-x-0 bottom-0 bg-background px-6 pb-28 pt-6 lg:inset-y-0 lg:end-auto lg:flex lg:w-[46%] lg:flex-col lg:justify-end lg:bg-transparent lg:pb-[10vh] lg:ps-[5vw] lg:pt-0"
+        className="absolute inset-x-0 bottom-0 bg-background px-6 pb-28 pt-6 [@media(max-height:520px)]:pb-6 hero-wide:inset-y-0 hero-wide:end-auto hero-wide:flex hero-wide:w-[46%] hero-wide:flex-col hero-wide:bg-transparent hero-wide:pb-[8vh] hero-wide:pe-8 hero-wide:ps-[5vw] hero-wide:pt-24 hero-wide:[justify-content:safe_flex-end]"
       >
         <h1 id="hero-title" className="max-w-xl">
           <span className="eyebrow block text-primary">
             {dict.hero.title} — {dict.hero.eyebrow}
           </span>
-          <span className="heading-display mt-4 block text-[clamp(2rem,8.5vw,6.75rem)] text-foreground lg:mt-5">
+          <span className="heading-display mt-4 block text-[clamp(1.75rem,min(8.5vw,9svh),6.75rem)] text-foreground hero-wide:mt-5 hero-wide:text-[clamp(2.5rem,min(6.5vw,10.5vh),6.75rem)]">
             {dict.hero.threshold}
           </span>
         </h1>
-        <p className="body-copy mt-4 max-w-md text-sm sm:text-base lg:mt-6 lg:text-lg">{dict.hero.subtitle}</p>
-        <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4 lg:mt-8">
+        <p className="body-copy mt-4 max-w-md text-sm sm:text-base hero-wide:mt-6 lg:text-lg">{dict.hero.subtitle}</p>
+        <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4 hero-wide:mt-8">
           <Link href={bookingHref} className="btn-primary">
             {dict.hero.bookCta}
           </Link>

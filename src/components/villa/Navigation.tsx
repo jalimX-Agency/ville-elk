@@ -41,12 +41,12 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
         open ? "bg-background" : scrolled ? "bg-card/90 backdrop-blur-lg border-b border-border" : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
+      <div className="flex h-20 items-center justify-between gap-6 px-6 lg:px-[5vw]">
         <Link href={`/${locale}`} aria-label="Villa Elk" className="shrink-0">
           <Logo variant="horizontal" hairline className="w-[150px] sm:w-[178px]" />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-6 xl:flex 2xl:gap-8">
           {sections.map((s) => (
             <Link key={s.href} href={s.href} className="eyebrow text-foreground/70 hover:text-primary">
               {s.label}
@@ -70,11 +70,11 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
               </Link>
             ))}
           </div>
-          <Link href={bookingHref} className="btn-primary hidden lg:inline-flex">
+          <Link href={bookingHref} className="btn-primary hidden xl:inline-flex">
             {dict.nav.bookNow}
           </Link>
           <button
-            className="-me-2.5 grid h-11 w-11 place-items-center lg:hidden"
+            className="-me-2.5 grid h-11 w-11 place-items-center xl:hidden"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
             aria-expanded={open}
@@ -86,7 +86,7 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
       </div>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-0 top-20 flex flex-col items-center justify-center gap-8 overflow-y-auto bg-background/98 py-8 backdrop-blur-xl lg:hidden">
+        <div id="mobile-menu" className="fixed inset-0 top-20 flex flex-col items-center justify-center gap-8 overflow-y-auto bg-background/98 py-8 backdrop-blur-xl xl:hidden">
           {sections.map((s) => (
             <Link
               key={s.href}

@@ -23,6 +23,23 @@ export async function ActivitiesPage({ dict, locale }: { dict: Dictionary; local
     .sort((a, b) => a - b)
     .map((minutes) => ({ minutes, places: activities.filter((a) => a.minutes === minutes) }));
 
+  // On the ruler, a stop takes the highest row that does not run into a stop
+  // placed less than two minutes away, so long lists never cover their neighbours.
+  const ROW = 20; // one line of text, in px
+  const placed: { minutes: number; top: number; bottom: number }[] = [];
+  const rulerStops = stops.map((stop) => {
+    const height = 44 + stop.places.length * ROW;
+    let top = 40;
+    for (const other of placed) {
+      if (Math.abs(other.minutes - stop.minutes) < 2 && top < other.bottom + 12 && top + height > other.top) {
+        top = other.bottom + 12;
+      }
+    }
+    placed.push({ minutes: stop.minutes, top, bottom: top + height });
+    return { ...stop, top };
+  });
+  const rulerHeight = Math.max(176, ...placed.map((stop) => stop.bottom + 16));
+
   const sections = ACTIVITY_CATEGORIES.map((category) => ({
     category,
     items: activities.filter((a) => a.category === category),
@@ -49,7 +66,7 @@ export async function ActivitiesPage({ dict, locale }: { dict: Dictionary; local
         </h2>
 
         {/* Phones: the road runs down the page */}
-        <ol className="relative mt-8 space-y-7 border-s border-border ps-8 md:hidden">
+        <ol className="relative mt-8 space-y-7 border-s border-border ps-8 xl:hidden">
           <li className="relative">
             <span className="absolute -start-[2.6rem] top-0 grid h-9 w-9 place-items-center rounded-full border border-border bg-background">
               <Logo variant="mark" className="w-4" />
@@ -76,7 +93,7 @@ export async function ActivitiesPage({ dict, locale }: { dict: Dictionary; local
         </ol>
 
         {/* Wider screens: a ruler across the page */}
-        <div className="relative mt-12 hidden md:block" style={{ paddingInline: "2rem" }}>
+        <div className="relative mt-12 hidden xl:block" style={{ paddingInline: "2rem" }}>
           <div className="relative h-px bg-border">
             {Array.from({ length: longest + 1 }, (_, minute) => (
               <span
@@ -96,12 +113,12 @@ export async function ActivitiesPage({ dict, locale }: { dict: Dictionary; local
               <Logo variant="mark" className="w-6" />
             </span>
           </div>
-          <ol className="relative h-44">
-            {stops.map((stop, index) => (
+          <ol className="relative" style={{ height: rulerHeight }}>
+            {rulerStops.map((stop) => (
               <li
                 key={stop.minutes}
-                className={"absolute -translate-x-1/2 text-center rtl:translate-x-1/2 " + (index % 2 ? "top-24" : "top-10")}
-                style={{ insetInlineStart: `${(stop.minutes / longest) * 100}%` }}
+                className="absolute -translate-x-1/2 text-center rtl:translate-x-1/2"
+                style={{ insetInlineStart: `${(stop.minutes / longest) * 100}%`, top: stop.top }}
               >
                 <span className="mx-auto block h-2.5 w-2.5 rotate-45 bg-accent" aria-hidden="true" />
                 <p className="mt-2 font-mono text-xs tracking-[0.2em] text-primary tabular-nums">

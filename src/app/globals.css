@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* The hero's side-by-side layout: wide screens, and tablets or small laptops held
+   in landscape. Hero.tsx reads the same query (HERO_WIDE_QUERY) to place the gate. */
+@custom-variant hero-wide {
+  @media (min-width: 1024px) {
+    @slot;
+  }
+  @media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 @layer base {
   :root {
     /* Brand palette — taken from the Villa Elk logo */
