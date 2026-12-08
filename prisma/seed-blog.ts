@@ -217,6 +217,8 @@ const POSTS: Post[] = [
       alt: "La piscine privée et la terrasse de Villa Elk",
       body: [
         "Partir à dix, en famille ou entre amis, change le calcul : une villa entière coûte souvent moins cher par personne que plusieurs chambres d'hôtel, et vous avez la maison pour vous seuls. Voici les chiffres de Villa Elk, sans surprise.",
+        "## Location de villa à Marrakech pour 10 personnes : quel prix ?",
+        "Villa Elk se loue entière pour 10 personnes à partir de 3 700 DH la nuit, plus la taxe de séjour de 31 DH par personne et par nuit. Elle compte 4 suites avec salle de bain et une piscine privée, à Golf Argan, avec un séjour de 3 nuits minimum.",
         "## Le prix, nuit par nuit",
         "Le tarif part de **3 700 DH la nuit** (environ 350 €) pour toute la villa. À cela s'ajoute la taxe de séjour : **31 DH par personne et par nuit** (environ 3 €). Le séjour minimum est de 3 nuits.",
         "## Un exemple : 10 personnes, 3 nuits",
@@ -328,6 +330,10 @@ const POSTS: Post[] = [
       body: [
         "Pour quitter l'aéroport Marrakech-Ménara, vous avez quatre options : le petit taxi, le grand taxi, le bus et le transfert privé réservé à l'avance. Le bon choix dépend surtout de deux choses : votre nombre de bagages et le nombre de personnes qui voyagent avec vous.",
         "L'aéroport est très fréquenté. Selon l'Office national des aéroports (ONDA), il a accueilli 10 197 736 passagers en 2025, soit 10 % de plus qu'en 2024 ([Hespress](https://fr.hespress.com/460832-marrakech-menara-le-trafic-international-des-passagers-en-hausse-de-1009-en-2025.html), février 2026). Aux heures de pointe, la file de taxis peut être longue : mieux vaut savoir à l'avance comment vous rejoindrez votre logement.",
+        "## Quel est le prix d'un taxi depuis l'aéroport de Marrakech ?",
+        "Les tarifs par zones rapportés pour les courses depuis l'aéroport vont de 100 DH (moins de 3 km) à 160 DH (13 à 15 km), hors frais de guichet, et sont plus élevés la nuit. Ces chiffres datent de janvier 2024 : convenez du prix avant de monter.",
+        "## Y a-t-il une navette à l'aéroport de Marrakech ?",
+        "Un bus relie l'aéroport au centre-ville, mais il ne vous dépose pas à votre porte. Pour un trajet porte à porte, réservez un transfert privé à l'avance ; à Villa Elk, notre [conciergerie](page:concierge) l'organise sur demande.",
         "## Le taxi : rapide, mais à négocier",
         "Les taxis attendent à la sortie du terminal. Depuis 2024, la province de Marrakech applique des tarifs par zones pour les courses depuis l'aéroport : de 100 DH pour moins de 3 km à 160 DH pour 13 à 15 km, hors frais de guichet, d'après une décision rapportée par [Bladi](https://www.bladi.net/aeroport-marrakech-taxi-sera-plus-cher,105935.html) en janvier 2024. La nuit, les prix sont plus élevés. Ces tarifs ont pu changer depuis : demandez le prix avant de monter.",
         "- **Petit taxi** : jusqu'à 3 passagers, peu de place pour les valises.",
@@ -358,6 +364,10 @@ const POSTS: Post[] = [
       body: [
         "To leave Marrakech-Menara Airport you have four options: the petit taxi, the grand taxi, the bus and a private transfer booked in advance. The right choice depends mostly on two things: how much luggage you have and how many people are travelling with you.",
         "The airport is busy. According to Morocco's airports authority (ONDA), it handled 10,197,736 passengers in 2025, 10% more than in 2024 ([Hespress](https://fr.hespress.com/460832-marrakech-menara-le-trafic-international-des-passagers-en-hausse-de-1009-en-2025.html), February 2026). At peak times the taxi queue can be long, so it pays to know in advance how you will get to your accommodation.",
+        "## How much is a taxi from Marrakech airport?",
+        "The zone fares reported for trips from the airport run from 100 MAD (under 3 km) to 160 MAD (13 to 15 km), plus a booth fee, and are higher at night. These figures date from January 2024, so agree the price before you get in.",
+        "## Is there a Marrakech airport shuttle?",
+        "A public bus links the airport to the city centre, but it does not take you to your door. For a door-to-door ride, book a private transfer in advance; at Villa Elk our [concierge](page:concierge) arranges it on request.",
         "## Taxis: quick, but agree the price",
         "Taxis wait outside the terminal. Since 2024 the province of Marrakech has applied zone-based fares for trips from the airport: from 100 MAD for under 3 km to 160 MAD for 13 to 15 km, plus a booth fee, according to a decision reported by [Bladi](https://en.bladi.net/marrakech-airport-taxi-fares-increase-zone-based-pricing-implemented,105935.html) in January 2024. Fares are higher at night. They may have changed since, so ask the price before you get in.",
         "- **Petit taxi**: up to 3 passengers, little room for luggage.",
@@ -388,6 +398,10 @@ const POSTS: Post[] = [
       body: [
         "Para salir del aeropuerto Marrakech-Menara tiene cuatro opciones: el petit taxi, el grand taxi, el autobús y el traslado privado reservado con antelación. La elección depende sobre todo de dos cosas: cuánto equipaje lleva y cuántas personas viajan con usted.",
         "El aeropuerto tiene mucho tráfico. Según la Oficina Nacional de Aeropuertos de Marruecos (ONDA), recibió 10.197.736 pasajeros en 2025, un 10 % más que en 2024 ([Hespress](https://fr.hespress.com/460832-marrakech-menara-le-trafic-international-des-passagers-en-hausse-de-1009-en-2025.html), febrero de 2026). En horas punta la cola de taxis puede ser larga: conviene saber de antemano cómo llegará a su alojamiento.",
+        "## ¿Cómo ir del aeropuerto de Marrakech al centro?",
+        "Puede ir en autobús, que une el aeropuerto con la plaza Jemaa el-Fna y Guéliz, o en taxi a la salida de la terminal. Para ir de puerta a puerta con maletas, lo más cómodo es un traslado privado reservado con antelación.",
+        "## ¿Cuánto cuesta un taxi desde el aeropuerto de Marrakech?",
+        "Las tarifas por zonas publicadas para los trayectos desde el aeropuerto van de 100 DH (menos de 3 km) a 160 DH (13 a 15 km), sin la tasa de ventanilla, y de noche son más altas. Son cifras de enero de 2024: acuerde el precio antes de subir.",
         "## El taxi: rápido, pero hay que acordar el precio",
         "Los taxis esperan a la salida de la terminal. Desde 2024, la provincia de Marrakech aplica tarifas por zonas a los trayectos desde el aeropuerto: de 100 DH para menos de 3 km a 160 DH para 13 a 15 km, sin contar la tasa de ventanilla, según una decisión publicada por [Bladi](https://www.bladi.net/aeroport-marrakech-taxi-sera-plus-cher,105935.html) en enero de 2024. De noche los precios son más altos. Pueden haber cambiado desde entonces: pregunte el precio antes de subir.",
         "- **Petit taxi**: hasta 3 pasajeros, poco espacio para maletas.",
