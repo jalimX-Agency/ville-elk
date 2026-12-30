@@ -468,6 +468,10 @@ export const es = {
         answer: "Piscina privada, hammam, cine, gimnasio, azotea marroquí con horno de pizza, wifi, aire acondicionado, domótica, videovigilancia en el exterior y servicio de limpieza. Hay un chef disponible bajo petición.",
       },
       {
+        question: "¿Se puede alquilar la villa con chef privado?",
+        answer: "Sí, hay un chef privado disponible bajo petición: indíquenos sus gustos y el número de comidas en su solicitud de reserva. Este servicio se añade al precio de la noche.",
+      },
+      {
         question: "¿A qué hora son la llegada y la salida?",
         answer: "Llegada a partir de las 15 h, salida antes de las 11 h. Si necesita otro horario, indíquelo en su solicitud.",
       },

@@ -468,6 +468,10 @@ export const en = {
         answer: "Private pool, hammam, cinema, gym, Moroccan rooftop with a pizza oven, wifi, air conditioning, home automation, CCTV on the outside areas and housekeeping. A chef is available on request.",
       },
       {
+        question: "Can we rent the villa with a private chef?",
+        answer: "Yes, a private chef is available on request: tell us what you would like and how many meals in your booking request. This service is added to the nightly price.",
+      },
+      {
         question: "What are check-in and check-out times?",
         answer: "Check-in from 3 pm, check-out by 11 am. For another time, mention it in your request.",
       },

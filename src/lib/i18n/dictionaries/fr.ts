@@ -2,7 +2,7 @@ import type { Dictionary } from "./types";
 
 export const fr = {
   meta: {
-    title: "Villa de luxe à Marrakech avec piscine privée — Villa Elk",
+    title: "Location villa Marrakech avec piscine privée — Villa Elk",
     description: "Villa privée de 4 suites à Golf Argan, Marrakech : piscine privée, hammam, cinéma et rooftop pour 10 invités. Dès 3 700 DH la nuit.",
   },
   nav: {
@@ -466,6 +466,10 @@ export const fr = {
       {
         question: "Qu'est-ce qui est inclus ?",
         answer: "Piscine privée, hammam, cinéma, salle de sport, rooftop marocain avec four à pizza, wifi, climatisation, maison domotisée, vidéosurveillance des extérieurs et femme de ménage. Un chef est disponible sur demande.",
+      },
+      {
+        question: "Peut-on louer la villa avec un chef privé ?",
+        answer: "Oui, un chef privé est disponible sur demande : dites-nous vos envies et le nombre de repas dans votre demande de réservation. Ce service s'ajoute au prix de la nuit.",
       },
       {
         question: "À quelle heure arrive-t-on et part-on ?",
