@@ -4,6 +4,9 @@ import { hrefFor, pageSlugs, postHref, suiteHref, type PageKey } from "@/lib/i18
 import { getSuiteSlugs } from "@/lib/content/rooms";
 import { getPosts } from "@/lib/content/blog";
 
+// New articles arrive through the blog API, so the list is rebuilt every hour rather than only at deploy time.
+export const revalidate = 3600;
+
 const BASE = "https://www.villaelk.com";
 const LEGAL_PAGES: PageKey[] = ["legal", "privacy"];
 
