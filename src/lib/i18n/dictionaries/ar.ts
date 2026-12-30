@@ -237,6 +237,7 @@ export const ar = {
       fewer: "ضيوف أقل",
       more: "ضيوف أكثر",
       datePlaceholder: "اختيار",
+      firstAvailable: "أقرب توفر: {date}",
       consent: "نستعمل هذه المعلومات فقط للرد على طلبكم وتحضير إقامتكم.",
       consentLink: "سياسة الخصوصية",
     },

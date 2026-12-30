@@ -141,6 +141,7 @@ const WORDS: Record<string, string> = {
   fewer: "Bouton « moins d'invités »",
   more: "Bouton « plus d'invités »",
   datePlaceholder: "Date vide",
+  firstAvailable: "Message « prochaine disponibilité » ({date} = la date)",
   unavailable: "Dates déjà réservées",
   step: "Le mot « Étape »",
   datesTitle: "Étape 1 — titre",

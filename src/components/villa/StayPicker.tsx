@@ -20,6 +20,7 @@ export type StayLabels = {
   nextMonth: string;
   datePlaceholder: string;
   minStay: string;
+  firstAvailable: string;
 };
 
 const todayISO = () => new Date().toISOString().slice(0, 10);
@@ -52,7 +53,10 @@ export function StayCalendar({
   departure: string;
   onChange: (arrival: string, departure: string) => void;
 }) {
-  const [month, setMonth] = useState(() => monthStart(arrival || todayISO()));
+  // The month the guest has browsed to; until they browse, the calendar opens on the
+  // first month with a night to arrive on, so a villa closed for works never greets
+  // a visitor with a month of struck-through days.
+  const [browsed, setBrowsed] = useState<string | null>(null);
   const rtl = locale === "ar";
   const intl = INTL[locale];
   const today = todayISO();
@@ -69,6 +73,14 @@ export function StayCalendar({
   };
   const canDepart = (date: string) =>
     Boolean(arrival) && date >= addDays(arrival, minNights) && (!limit || date <= limit);
+
+  let firstFree: string | null = null;
+  for (let i = 0; i < 540 && !firstFree; i += 1) {
+    const date = addDays(today, i);
+    if (canArrive(date)) firstFree = date;
+  }
+  const month = browsed ?? monthStart(arrival || firstFree || today);
+  const setMonth = (value: string) => setBrowsed(value);
 
   function pick(date: string) {
     if (choosingDeparture && date > arrival && canDepart(date)) {
@@ -178,6 +190,15 @@ export function StayCalendar({
           <Next className="h-5 w-5" />
         </button>
       </div>
+
+      {!arrival && firstFree && firstFree > today && (
+        <p className="mt-3 border-s-2 border-accent ps-3 text-sm text-foreground">
+          {labels.firstAvailable.replace(
+            "{date}",
+            new Date(`${firstFree}T00:00:00Z`).toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+          )}
+        </p>
+      )}
 
       {/* One month on a phone, two where there is room for both at a thumb's size */}
       <div className="mt-3 grid gap-8 xl:grid-cols-2">

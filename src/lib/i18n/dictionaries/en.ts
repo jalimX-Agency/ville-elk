@@ -237,6 +237,7 @@ export const en = {
       fewer: "Fewer guests",
       more: "More guests",
       datePlaceholder: "Select",
+      firstAvailable: "Next availability: {date}",
       consent: "We use these details only to answer your request and prepare your stay.",
       consentLink: "Privacy policy",
     },

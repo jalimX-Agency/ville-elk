@@ -237,6 +237,7 @@ export const fr = {
       fewer: "Moins d'invités",
       more: "Plus d'invités",
       datePlaceholder: "Choisir",
+      firstAvailable: "Prochaine disponibilité : {date}",
       consent: "Nous utilisons ces informations uniquement pour répondre à votre demande et préparer votre séjour.",
       consentLink: "Politique de confidentialité",
     },

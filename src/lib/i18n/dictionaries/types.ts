@@ -120,6 +120,7 @@ export interface Dictionary {
       fewer: string;
       more: string;
       datePlaceholder: string;
+      firstAvailable: string;
       consent: string;
       consentLink: string;
     };
